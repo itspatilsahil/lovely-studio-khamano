@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import type { PointerEvent } from "react";
 import { useRef, useState } from "react";
 import { Calendar, ChevronUp, Home, MapPin, Menu, Moon, PlayCircle, Sun, X } from "lucide-react";
 import gsap from "gsap";
@@ -194,6 +195,7 @@ export default function LovelyStudioLanding() {
   const [isNight, setIsNight] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLElement>(null);
+  const teamPortraitRef = useRef<HTMLDivElement>(null);
   const cameraRef = useRef<HTMLDivElement>(null);
   const heroTextRef = useRef<HTMLHeadingElement>(null);
   const ultraHdRef = useRef<HTMLDivElement>(null);
@@ -359,6 +361,20 @@ export default function LovelyStudioLanding() {
       });
 
       gsap.fromTo(
+        ".intro-team-portrait",
+        { autoAlpha: 0, y: 26, scale: 0.94, rotateX: 6 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          scale: 1,
+          rotateX: 0,
+          duration: 1.15,
+          delay: 0.45,
+          ease: "expo.out",
+        },
+      );
+
+      gsap.fromTo(
         ".contact-tile",
         { autoAlpha: 0, x: 58, scale: 0.96 },
         {
@@ -379,6 +395,46 @@ export default function LovelyStudioLanding() {
     },
     { scope: rootRef, dependencies: [] },
   );
+
+  const moveTeamPortrait = (event: PointerEvent<HTMLDivElement>) => {
+    const element = teamPortraitRef.current;
+
+    if (!element || event.pointerType === "touch") {
+      return;
+    }
+
+    const rect = element.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+
+    gsap.to(element, {
+      rotateX: -y * 7,
+      rotateY: x * 9,
+      x: x * 10,
+      y: y * 8,
+      duration: 0.55,
+      ease: "power3.out",
+      transformPerspective: 900,
+      transformOrigin: "50% 50%",
+    });
+  };
+
+  const resetTeamPortrait = () => {
+    const element = teamPortraitRef.current;
+
+    if (!element) {
+      return;
+    }
+
+    gsap.to(element, {
+      rotateX: 0,
+      rotateY: 0,
+      x: 0,
+      y: 0,
+      duration: 0.7,
+      ease: "expo.out",
+    });
+  };
 
   return (
     <main
@@ -410,15 +466,32 @@ export default function LovelyStudioLanding() {
       <section id="top" className="relative min-h-[100svh] overflow-hidden bg-[#0f0e0c] text-[#f3f1ec] sm:min-h-screen">
         <video
           src="/videos/intro-website.mp4"
-          className="absolute inset-x-0 top-12 h-[46svh] w-full bg-[#0f0e0c] object-contain object-center opacity-100 sm:inset-0 sm:h-full sm:object-cover sm:opacity-78"
+          className="absolute inset-x-0 top-11 h-[42svh] w-full bg-[#0f0e0c] object-contain object-center opacity-100 sm:inset-0 sm:h-full sm:object-cover sm:opacity-78"
           autoPlay
           muted
           loop
           playsInline
           preload="metadata"
         />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(15,14,12,0.04),rgba(15,14,12,0.1)_45%,rgba(15,14,12,0.94)_64%)] sm:bg-[radial-gradient(circle_at_50%_45%,rgba(255,255,255,0.02),rgba(15,14,12,0.1)_42%,rgba(15,14,12,0.62)_100%)]" />
-        <div className="absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-[#0f0e0c] via-[#0f0e0c] to-transparent sm:h-44 sm:via-transparent" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(15,14,12,0.02),rgba(15,14,12,0.04)_40%,rgba(15,14,12,0.58)_62%,rgba(15,14,12,0.96)_100%)] sm:bg-[radial-gradient(circle_at_50%_45%,rgba(255,255,255,0.02),rgba(15,14,12,0.1)_42%,rgba(15,14,12,0.62)_100%)]" />
+        <div className="absolute inset-x-0 bottom-0 h-[44svh] bg-gradient-to-t from-[#0f0e0c] via-[#0f0e0c]/92 to-transparent sm:h-44 sm:via-transparent" />
+        <div
+          ref={teamPortraitRef}
+          onPointerMove={moveTeamPortrait}
+          onPointerLeave={resetTeamPortrait}
+          className="intro-team-portrait pointer-events-auto absolute left-1/2 top-[42.5svh] z-[8] h-[27svh] max-h-64 w-[min(92vw,30rem)] -translate-x-1/2 overflow-hidden rounded-[1.35rem] border border-white/10 bg-[#050505] opacity-0 shadow-[0_30px_90px_rgba(0,0,0,0.42)] [transform-style:preserve-3d] sm:left-auto sm:right-8 sm:top-auto sm:bottom-[6rem] sm:h-[34vh] sm:w-[min(42vw,42rem)] sm:max-h-none sm:translate-x-0 sm:rounded-[1.75rem]"
+        >
+          <Image
+            src="/studio-team-original.png"
+            alt="Lovely Studio Khamano photography and videography team"
+            fill
+            priority
+            sizes="(max-width: 640px) 92vw, 42vw"
+            className="object-contain object-bottom opacity-95"
+          />
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(197,173,130,0.12),transparent_32%),linear-gradient(180deg,transparent_55%,rgba(15,14,12,0.54))]" />
+          <div className="pointer-events-none absolute inset-x-10 bottom-0 h-px bg-gradient-to-r from-transparent via-[#c5ad82]/55 to-transparent" />
+        </div>
         <div className="relative z-10 flex min-h-[100svh] flex-col justify-between px-4 pb-4 pt-20 sm:min-h-screen sm:px-8 sm:pb-5 sm:pt-24 lg:px-12">
           <div className="mx-auto flex w-full max-w-7xl items-start justify-between gap-4">
             <p className="rounded-full border border-white/10 bg-black/20 px-3 py-2 text-[9px] font-black uppercase tracking-[0.26em] text-[#c5ad82] backdrop-blur sm:px-4 sm:text-[10px] sm:tracking-[0.38em]">
@@ -432,7 +505,7 @@ export default function LovelyStudioLanding() {
             </a>
           </div>
 
-          <div className="mx-auto grid w-full max-w-7xl gap-3 rounded-[1.15rem] border border-white/10 bg-[#0f0e0c]/76 p-3 backdrop-blur-xl sm:rounded-[1.5rem] sm:bg-[#0f0e0c]/58 sm:p-4 md:grid-cols-[1fr_auto] md:items-center lg:p-5">
+          <div className="mx-auto mb-3 grid w-full max-w-7xl gap-3 rounded-[1.15rem] border border-white/10 bg-[#0f0e0c]/70 p-3 backdrop-blur-xl sm:mb-0 sm:rounded-[1.5rem] sm:bg-[#0f0e0c]/58 sm:p-4 md:grid-cols-[1fr_auto] md:items-center lg:p-5">
             <div className="grid grid-cols-2 gap-2 text-[8px] font-black uppercase tracking-[0.14em] text-white/72 sm:flex sm:flex-wrap sm:items-center sm:text-[10px] sm:tracking-[0.2em]">
               <span className="rounded-full border border-white/12 px-3 py-2">Wedding Films</span>
               <span className="rounded-full border border-white/12 px-3 py-2">Event Coverage</span>
