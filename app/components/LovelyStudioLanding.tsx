@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useRef } from "react";
-import { Calendar, MapPin, PlayCircle } from "lucide-react";
+import { useRef, useState } from "react";
+import { Calendar, ChevronUp, Home, MapPin, Menu, Moon, PlayCircle, Sun, X } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -69,6 +69,15 @@ const highlights = [
   ["Premium Delivery", "Edited photos, highlight films, album design, reels, and online previews."],
 ] as const;
 
+const quickLinks = [
+  { href: "#top", label: "Intro", icon: Home },
+  { href: "#cinematic-hero", label: "Hero", icon: ChevronUp },
+  { href: "#work", label: "Work", icon: PlayCircle },
+  { href: "#events", label: "Events", icon: Calendar },
+  { href: "#book", label: "Book", icon: Calendar },
+  { href: "#location", label: "Location", icon: MapPin },
+] as const;
+
 type HeroMotionConfig = {
   cameraStartScale: number;
   cameraLoadScale: number;
@@ -102,7 +111,87 @@ const mobileHeroMotion: HeroMotionConfig = {
   heroExitY: -28,
 };
 
+function Camera3D() {
+  return (
+    <div className="camera-3d-scene h-full w-full">
+      <div className="camera-3d">
+        <div className="camera-top camera-top-left" />
+        <div className="camera-top camera-top-right" />
+        <div className="camera-prism" />
+        <div className="camera-body">
+          <div className="camera-brand">SONY</div>
+          <div className="camera-alpha">α7</div>
+          <div className="camera-grip" />
+          <div className="camera-leather camera-leather-left" />
+          <div className="camera-leather camera-leather-right" />
+          <div className="camera-metal-strip" />
+          <div className="camera-screw camera-screw-left" />
+          <div className="camera-screw camera-screw-right" />
+          <div className="camera-lens">
+            <div className="camera-lens-ring" />
+            <div className="camera-glass" />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function QuickSectionDock({
+  isNight,
+  onToggleTheme,
+}: {
+  isNight: boolean;
+  onToggleTheme: () => void;
+}) {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <div className="fixed bottom-24 right-4 z-[70] flex flex-col items-end gap-3 sm:bottom-6 sm:right-6">
+      {isOpen ? (
+        <div className="quick-dock-panel rounded-[1.35rem] border border-[#191714]/10 bg-[#f3f1ec]/92 p-2 shadow-photo backdrop-blur-xl">
+          <div className="grid gap-1.5">
+            {quickLinks.map((item) => {
+              const Icon = item.icon;
+
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setIsOpen(false)}
+                  className="flex items-center gap-3 rounded-2xl px-3 py-3 text-[10px] font-black uppercase tracking-[0.18em] text-[#191714] transition hover:bg-[#191714] hover:text-[#f3f1ec]"
+                >
+                  <Icon size={15} />
+                  {item.label}
+                </a>
+              );
+            })}
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              className="flex items-center gap-3 rounded-2xl border border-[#191714]/10 px-3 py-3 text-left text-[10px] font-black uppercase tracking-[0.18em] text-[#191714] transition hover:bg-[#191714] hover:text-[#f3f1ec]"
+            >
+              {isNight ? <Sun size={15} /> : <Moon size={15} />}
+              {isNight ? "Day View" : "Night View"}
+            </button>
+          </div>
+        </div>
+      ) : null}
+
+      <button
+        type="button"
+        onClick={() => setIsOpen((value) => !value)}
+        className="flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-[#191714] text-[#f3f1ec] shadow-photo transition hover:scale-105 sm:h-14 sm:w-14"
+        aria-label={isOpen ? "Close quick navigation" : "Open quick navigation"}
+      >
+        {isOpen ? <X size={20} /> : <Menu size={20} />}
+      </button>
+    </div>
+  );
+}
+
 export default function LovelyStudioLanding() {
+  const [isNight, setIsNight] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLElement>(null);
   const cameraRef = useRef<HTMLDivElement>(null);
@@ -292,7 +381,12 @@ export default function LovelyStudioLanding() {
   );
 
   return (
-    <main ref={rootRef} className="min-h-screen overflow-x-hidden bg-[#f3f1ec] text-[#191714]">
+    <main
+      ref={rootRef}
+      className={`min-h-screen overflow-x-hidden bg-[#f3f1ec] text-[#191714] transition-colors duration-500 ${
+        isNight ? "night-mode" : ""
+      }`}
+    >
       <nav className="fixed left-0 top-0 z-50 flex w-full items-center justify-between border-b border-white/10 bg-[#191714]/45 px-4 py-3 text-[9px] font-semibold uppercase tracking-[0.18em] text-[#f3f1ec]/86 backdrop-blur-xl sm:px-8 sm:py-4 sm:text-[11px] sm:tracking-[0.22em] lg:px-12">
         <a href="#top" className="whitespace-nowrap transition hover:text-white">
           Lovely Studio
@@ -313,18 +407,18 @@ export default function LovelyStudioLanding() {
         </div>
       </nav>
 
-      <section id="top" className="relative min-h-screen overflow-hidden bg-[#0f0e0c] text-[#f3f1ec]">
+      <section id="top" className="relative min-h-[100svh] overflow-hidden bg-[#0f0e0c] text-[#f3f1ec] sm:min-h-screen">
         <video
           src="/videos/intro-website.mp4"
-          className="absolute inset-0 h-full w-full object-cover opacity-78"
+          className="absolute inset-x-0 top-12 h-[46svh] w-full bg-[#0f0e0c] object-contain object-center opacity-100 sm:inset-0 sm:h-full sm:object-cover sm:opacity-78"
           autoPlay
           muted
           loop
           playsInline
           preload="metadata"
         />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(255,255,255,0.02),rgba(15,14,12,0.1)_42%,rgba(15,14,12,0.62)_100%)]" />
-        <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#0f0e0c] to-transparent" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(15,14,12,0.04),rgba(15,14,12,0.1)_45%,rgba(15,14,12,0.94)_64%)] sm:bg-[radial-gradient(circle_at_50%_45%,rgba(255,255,255,0.02),rgba(15,14,12,0.1)_42%,rgba(15,14,12,0.62)_100%)]" />
+        <div className="absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-[#0f0e0c] via-[#0f0e0c] to-transparent sm:h-44 sm:via-transparent" />
         <div className="relative z-10 flex min-h-[100svh] flex-col justify-between px-4 pb-4 pt-20 sm:min-h-screen sm:px-8 sm:pb-5 sm:pt-24 lg:px-12">
           <div className="mx-auto flex w-full max-w-7xl items-start justify-between gap-4">
             <p className="rounded-full border border-white/10 bg-black/20 px-3 py-2 text-[9px] font-black uppercase tracking-[0.26em] text-[#c5ad82] backdrop-blur sm:px-4 sm:text-[10px] sm:tracking-[0.38em]">
@@ -338,22 +432,18 @@ export default function LovelyStudioLanding() {
             </a>
           </div>
 
-          <div className="mx-auto grid w-full max-w-7xl gap-3 rounded-[1.25rem] border border-white/10 bg-[#0f0e0c]/58 p-3 backdrop-blur-xl sm:rounded-[1.5rem] sm:p-4 md:grid-cols-[1fr_auto] md:items-center lg:p-5">
-            <div className="flex flex-wrap items-center gap-2 text-[9px] font-black uppercase tracking-[0.16em] text-white/72 sm:text-[10px] sm:tracking-[0.2em]">
+          <div className="mx-auto grid w-full max-w-7xl gap-3 rounded-[1.15rem] border border-white/10 bg-[#0f0e0c]/76 p-3 backdrop-blur-xl sm:rounded-[1.5rem] sm:bg-[#0f0e0c]/58 sm:p-4 md:grid-cols-[1fr_auto] md:items-center lg:p-5">
+            <div className="grid grid-cols-2 gap-2 text-[8px] font-black uppercase tracking-[0.14em] text-white/72 sm:flex sm:flex-wrap sm:items-center sm:text-[10px] sm:tracking-[0.2em]">
               <span className="rounded-full border border-white/12 px-3 py-2">Wedding Films</span>
               <span className="rounded-full border border-white/12 px-3 py-2">Event Coverage</span>
               <span className="rounded-full border border-white/12 px-3 py-2">Pre-Wedding Shoots</span>
               <span className="rounded-full border border-white/12 px-3 py-2">Khamano, Punjab</span>
             </div>
 
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-              <div className="flex w-fit items-center gap-2 rounded-full border border-white/10 px-3 py-2 text-xs font-black sm:gap-3 sm:px-4 sm:text-sm">
-                <span className="uppercase text-[#56f27d]">Open Now</span>
+            <div className="flex items-center justify-between gap-3 sm:flex-row sm:items-center">
+              <div className="flex w-fit items-center gap-2 rounded-full border border-white/10 px-3 py-2 text-[10px] font-black text-white/80 sm:gap-3 sm:px-4 sm:text-sm">
+                <span className="uppercase text-[#c5ad82]">Hours</span>
                 <span className="text-white/84">09:00 - 19:00</span>
-              </div>
-              <div className="text-[11px] font-bold leading-5 text-white/64 sm:text-right sm:text-xs">
-                <p>+91 98724 33363</p>
-                <p>+91 98723 97703</p>
               </div>
               <div className="flex gap-2">
                 <a
@@ -444,15 +534,15 @@ export default function LovelyStudioLanding() {
           ))}
         </div>
 
-        <div ref={cameraRef} className="absolute left-1/2 top-[58%] z-40 h-[155px] w-[255px] sm:h-[250px] sm:w-[390px] lg:h-[280px] lg:w-[470px] xl:h-[305px] xl:w-[520px]">
-          <div className="absolute inset-x-[8%] bottom-[5%] h-[18%] rounded-full bg-[#191714]/18 blur-2xl" />
+        <div ref={cameraRef} className="absolute left-1/2 top-[58%] z-40 h-[190px] w-[310px] sm:h-[310px] sm:w-[480px] lg:h-[360px] lg:w-[580px] xl:h-[395px] xl:w-[660px]">
+          <div className="absolute inset-x-[10%] bottom-[3%] h-[18%] rounded-full bg-[#191714]/20 blur-2xl" />
           <Image
-            src="/camera.png"
-            alt="Vintage camera for Lovely Studio Khamano"
+            src="/sony-alpha-camera.png"
+            alt="Premium Sony Alpha style camera for Lovely Studio Khamano"
             fill
             priority
-            sizes="(max-width: 640px) 260px, (max-width: 1024px) 420px, 540px"
-            className="object-contain drop-shadow-[0_32px_45px_rgba(25,23,20,0.28)]"
+            sizes="(max-width: 640px) 320px, (max-width: 1024px) 520px, 680px"
+            className="object-contain drop-shadow-[0_34px_48px_rgba(25,23,20,0.28)]"
           />
         </div>
 
@@ -508,6 +598,7 @@ export default function LovelyStudioLanding() {
       <EventVideoSelector />
       <BookingInquiryForm />
       <SocialContactSection />
+      <QuickSectionDock isNight={isNight} onToggleTheme={() => setIsNight((value) => !value)} />
     </main>
   );
 }

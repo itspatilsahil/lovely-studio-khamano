@@ -38,7 +38,7 @@ const links = [
     href: primaryWhatsapp,
     icon: MessageCircle,
     description: "Primary WhatsApp number for bookings and quick inquiries.",
-    accent: "from-[#25d366]/25",
+    accent: "from-[#c5ead2]/70",
     highlight: true,
   },
   {
@@ -46,7 +46,7 @@ const links = [
     href: secondaryWhatsapp,
     icon: MessageCircle,
     description: "Alternate WhatsApp number for event details and follow-ups.",
-    accent: "from-[#25d366]/20",
+    accent: "from-[#d8efdf]/70",
     highlight: true,
   },
 ];
@@ -113,8 +113,8 @@ export default function SocialContactSection() {
                     rel="noopener noreferrer"
                     className={`contact-tile group relative grid min-h-28 overflow-hidden rounded-[1.35rem] border p-4 transition duration-500 hover:-translate-y-1 hover:shadow-photo sm:min-h-32 sm:rounded-3xl sm:grid-cols-[6.5rem_1fr_auto] sm:items-center sm:gap-5 ${
                       item.highlight
-                        ? "border-[#25d366]/35 bg-[#effcf3]"
-                        : "border-[#191714]/10 bg-white/68 hover:border-[#191714]/30"
+                        ? "border-[#86b995]/45 bg-[#f4fbf6] text-[#191714]"
+                        : "border-[#191714]/10 bg-[#fbfaf7]/82 text-[#191714] hover:border-[#191714]/30"
                     }`}
                   >
                     <div className={`absolute inset-0 bg-gradient-to-br ${item.accent} to-transparent opacity-90`} />
@@ -127,7 +127,7 @@ export default function SocialContactSection() {
                     <div className="relative z-10 flex items-center justify-between sm:justify-center">
                       <span
                         className={`flex h-12 w-12 items-center justify-center rounded-2xl transition group-hover:scale-105 sm:h-16 sm:w-16 ${
-                          item.highlight ? "bg-[#25d366] text-[#07180d]" : "bg-[#191714] text-[#f3f1ec]"
+                          item.highlight ? "bg-[#1f9d55] text-white" : "bg-[#191714] text-[#f3f1ec]"
                         }`}
                       >
                         <Icon size={24} />

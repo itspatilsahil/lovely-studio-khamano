@@ -87,22 +87,13 @@ export default function BookingInquiryForm() {
             Send your event details and the Lovely Studio team will help you plan
             photography, films, albums, reels, and complete coverage.
           </p>
-          <a
-            href={`https://wa.me/${primaryWhatsappNumber}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#25d366] px-5 py-3.5 text-[10px] font-black uppercase tracking-[0.18em] text-[#07180d] shadow-[0_16px_42px_rgba(37,211,102,0.25)] transition hover:bg-[#f3f1ec] sm:mt-8 sm:gap-3 sm:px-6 sm:py-4 sm:text-[11px] sm:tracking-[0.24em]"
-          >
-            <MessageCircle size={18} />
-            WhatsApp +91 98724 33363
-          </a>
-          <div className="mt-5 grid gap-3 text-sm font-bold text-white/72">
+          <div className="mt-6 grid gap-3 rounded-3xl border border-white/10 bg-white/[0.04] p-4 text-sm font-bold text-white/72 sm:mt-8">
             <p className="flex items-center gap-3">
-              <Phone className="text-[#25d366]" size={18} />
+              <Phone className="text-[#c5ad82]" size={18} />
               +91 98724 33363
             </p>
             <p className="flex items-center gap-3">
-              <Phone className="text-[#25d366]" size={18} />
+              <Phone className="text-[#c5ad82]" size={18} />
               +91 98723 97703
             </p>
           </div>
@@ -140,7 +131,7 @@ export default function BookingInquiryForm() {
               {services.map((service) => (
                 <label
                   key={service}
-                  className="motion-card flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white/72 transition hover:border-[#25d366]/35 hover:bg-white/[0.07]"
+                  className="motion-card flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white/72 transition hover:border-[#c5ad82]/35 hover:bg-white/[0.07]"
                 >
                   <input
                     type="checkbox"
@@ -169,7 +160,7 @@ export default function BookingInquiryForm() {
           <div className="flex flex-wrap gap-3">
             <button
               type="submit"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#25d366] px-5 py-3.5 text-[10px] font-black uppercase tracking-[0.18em] text-[#07180d] shadow-[0_18px_48px_rgba(37,211,102,0.25)] transition hover:bg-[#f3f1ec] sm:w-auto sm:gap-3 sm:px-6 sm:py-4 sm:text-[11px] sm:tracking-[0.24em]"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#c5ad82] px-5 py-3.5 text-[10px] font-black uppercase tracking-[0.18em] text-[#191714] shadow-[0_18px_48px_rgba(197,173,130,0.2)] transition hover:bg-[#f3f1ec] sm:w-auto sm:gap-3 sm:px-6 sm:py-4 sm:text-[11px] sm:tracking-[0.24em]"
             >
               <MessageCircle size={18} />
               Send Inquiry on WhatsApp
